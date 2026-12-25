@@ -74,35 +74,17 @@
 </head>
 <body>
 
-  <!-- ===== FLOATING WHATSAPP CHAT WIDGET (visible on every page) ===== -->
-  <div class="chat-widget" id="chatWidget">
-    <div class="chat-greeting-card" id="chatGreetingCard">
-      <button type="button" class="chat-greeting-close" id="chatGreetingClose" aria-label="Close">×</button>
-      <a
-        href="https://wa.me/916361792249?text=Hello%20MK%20Aspirova%2C%20I%20would%20like%20some%20assistance."
-        target="_blank"
-        rel="noopener"
-        class="chat-greeting-body"
-      >
-        <span class="chat-avatar" aria-hidden="true">C</span>
-        <span class="chat-greeting-text">
-          <strong>Hello! How can I assist you?</strong>
-          <span class="chat-greeting-name">Chanakya</span>
-        </span>
-      </a>
-    </div>
-
-    <button
-      type="button"
-      class="chat-launcher"
-      id="chatLauncherBtn"
-      aria-label="Open chat"
-    >
-      <svg viewBox="0 0 32 32" fill="#fff" xmlns="http://www.w3.org/2000/svg"><path d="M16.004 3C9.376 3 4 8.373 4 15c0 2.386.7 4.61 1.906 6.478L4 29l7.72-1.865A11.94 11.94 0 0 0 16.004 27C22.63 27 28 21.627 28 15S22.63 3 16.004 3zm0 21.75a9.72 9.72 0 0 1-4.955-1.353l-.355-.21-4.58 1.106 1.223-4.463-.232-.366A9.7 9.7 0 0 1 5.75 15c0-5.66 4.6-10.25 10.254-10.25 5.652 0 10.246 4.59 10.246 10.25s-4.594 10.25-10.246 10.25zm5.63-7.673c-.31-.155-1.828-.902-2.11-1.005-.283-.103-.489-.155-.695.155-.206.31-.797 1.005-.978 1.212-.18.206-.36.232-.67.077-.31-.155-1.31-.483-2.494-1.538-.922-.822-1.545-1.837-1.726-2.147-.18-.31-.02-.478.136-.633.14-.14.31-.362.464-.543.155-.18.206-.31.31-.516.103-.206.052-.387-.026-.542-.077-.155-.695-1.674-.953-2.293-.25-.6-.505-.52-.695-.53-.18-.008-.386-.01-.592-.01a1.14 1.14 0 0 0-.824.387c-.283.31-1.08 1.056-1.08 2.575s1.106 2.988 1.26 3.194c.155.206 2.177 3.324 5.276 4.66.737.318 1.312.508 1.76.65.74.235 1.412.202 1.944.123.593-.088 1.828-.747 2.086-1.469.257-.72.257-1.338.18-1.468-.078-.13-.284-.206-.593-.362z"/></svg>
-    </button>
-  </div>
-
-
+  <!-- ===== FLOATING WHATSAPP BUTTON (visible on every page) ===== -->
+  <a
+    href="https://wa.me/916361792249?text=Hello%20MK%20Aspirova%2C%20I%20would%20like%20some%20assistance."
+    target="_blank"
+    rel="noopener"
+    class="whatsapp-float"
+    aria-label="Chat with us on WhatsApp"
+  >
+    <svg viewBox="0 0 32 32" fill="#fff" xmlns="http://www.w3.org/2000/svg"><path d="M16.004 3C9.376 3 4 8.373 4 15c0 2.386.7 4.61 1.906 6.478L4 29l7.72-1.865A11.94 11.94 0 0 0 16.004 27C22.63 27 28 21.627 28 15S22.63 3 16.004 3zm0 21.75a9.72 9.72 0 0 1-4.955-1.353l-.355-.21-4.58 1.106 1.223-4.463-.232-.366A9.7 9.7 0 0 1 5.75 15c0-5.66 4.6-10.25 10.254-10.25 5.652 0 10.246 4.59 10.246 10.25s-4.594 10.25-10.246 10.25zm5.63-7.673c-.31-.155-1.828-.902-2.11-1.005-.283-.103-.489-.155-.695.155-.206.31-.797 1.005-.978 1.212-.18.206-.36.232-.67.077-.31-.155-1.31-.483-2.494-1.538-.922-.822-1.545-1.837-1.726-2.147-.18-.31-.02-.478.136-.633.14-.14.31-.362.464-.543.155-.18.206-.31.31-.516.103-.206.052-.387-.026-.542-.077-.155-.695-1.674-.953-2.293-.25-.6-.505-.52-.695-.53-.18-.008-.386-.01-.592-.01a1.14 1.14 0 0 0-.824.387c-.283.31-1.08 1.056-1.08 2.575s1.106 2.988 1.26 3.194c.155.206 2.177 3.324 5.276 4.66.737.318 1.312.508 1.76.65.74.235 1.412.202 1.944.123.593-.088 1.828-.747 2.086-1.469.257-.72.257-1.338.18-1.468-.078-.13-.284-.206-.593-.362z"/></svg>
+    <span class="whatsapp-float-text">Chat on WhatsApp</span>
+  </a>
 
   <!-- ===== NAVIGATION BAR ===== -->
   <nav id="mainNav">
@@ -119,32 +101,25 @@
       <a href="javascript:void(0)" onclick="showPage('home')" data-page="home" class="active">Home</a>
       <a href="javascript:void(0)" onclick="showPage('about')" data-page="about">About</a>
       <div class="nav-dropdown">
-        <a href="javascript:void(0)" onclick="showPage('courses')" data-page="courses">Courses</a>
+        <a href="javascript:void(0)" onclick="showPage('portal')" data-page="portal">Student Portal</a>
         <div class="dropdown-menu">
-          <a href="javascript:void(0)" onclick="showPage('courses','java-development')">Java Development</a>
-          <a href="javascript:void(0)" onclick="showPage('courses','python-programming')">Python Programming</a>
-          <a href="javascript:void(0)" onclick="showPage('courses','software-testing')">Software Testing</a>
-          <a href="javascript:void(0)" onclick="showPage('courses','embedded-systems')">Embedded Systems</a>
-          <a href="javascript:void(0)" onclick="showPage('courses','matlab-simulink')">MATLAB &amp; Simulink</a>
-        </div>
-      </div>
-      <div class="nav-dropdown">
-        <a href="javascript:void(0)" onclick="showPage('services')" data-page="services">Services</a>
-        <div class="dropdown-menu">
-          <a href="javascript:void(0)" onclick="showPage('services','internship')">Internship Programs</a>
-          <a href="javascript:void(0)" onclick="showPage('services','final-year-projects')">Final Year Projects</a>
-          <a href="javascript:void(0)" onclick="showPage('services','job-guidance')">Job Guidance &amp; Placement</a>
-          <a href="javascript:void(0)" onclick="showPage('services','job-opportunities')">Job Opportunities</a>
+          <a href="javascript:void(0)" onclick="showPage('portal')">Student Login</a>
+          <a href="javascript:void(0)" onclick="showPage('certificate-verification')" data-page="certificate-verification">Certificate Verification</a>
+          <a href="javascript:void(0)" onclick="showPage('attendance')" data-page="attendance">Student Attendance</a>
         </div>
       </div>
       <a href="javascript:void(0)" onclick="showPage('contact')" data-page="contact">Contact</a>
       <div class="nav-dropdown">
         <a href="javascript:void(0)">Resources</a>
         <div class="dropdown-menu">
+          <a href="javascript:void(0)" onclick="showPage('courses')" data-page="courses">All Courses</a>
+          <a href="javascript:void(0)" onclick="showPage('courses','java-development')">Java Development</a>
+          <a href="javascript:void(0)" onclick="showPage('courses','python-programming')">Python Programming</a>
+          <a href="javascript:void(0)" onclick="showPage('courses','software-testing')">Software Testing</a>
+          <a href="javascript:void(0)" onclick="showPage('courses','embedded-systems')">Embedded Systems</a>
+          <a href="javascript:void(0)" onclick="showPage('courses','matlab-simulink')">MATLAB &amp; Simulink</a>
           <a href="javascript:void(0)" onclick="showPage('blogs')" data-page="blogs">Blogs</a>
           <a href="javascript:void(0)" onclick="showPage('careers')" data-page="careers">Career</a>
-          <a href="javascript:void(0)" onclick="showPage('portal')" data-page="portal">Student Portal</a>
-          <a href="javascript:void(0)" onclick="showPage('certificate-verification')" data-page="certificate-verification">Certificate Verification</a>
           <a href="javascript:void(0)" onclick="showPage('business')" data-page="business">Business Solutions</a>
         </div>
       </div>
@@ -162,32 +137,25 @@
     <a href="javascript:void(0)" onclick="showPage('home')" data-page="home" class="active">Home</a>
     <a href="javascript:void(0)" onclick="showPage('about')" data-page="about">About</a>
     <div class="mob-dropdown">
-      <a href="javascript:void(0)" class="mob-dropdown-toggle" onclick="toggleMobDropdown(event)">Courses <span class="mob-caret">▼</span></a>
+      <a href="javascript:void(0)" class="mob-dropdown-toggle" onclick="toggleMobDropdown(event)">Student Portal <span class="mob-caret">▼</span></a>
       <div class="mob-submenu">
-        <a href="javascript:void(0)" onclick="showPage('courses','java-development')">Java Development</a>
-        <a href="javascript:void(0)" onclick="showPage('courses','python-programming')">Python Programming</a>
-        <a href="javascript:void(0)" onclick="showPage('courses','software-testing')">Software Testing</a>
-        <a href="javascript:void(0)" onclick="showPage('courses','embedded-systems')">Embedded Systems</a>
-        <a href="javascript:void(0)" onclick="showPage('courses','matlab-simulink')">MATLAB &amp; Simulink</a>
-      </div>
-    </div>
-    <div class="mob-dropdown">
-      <a href="javascript:void(0)" class="mob-dropdown-toggle" onclick="toggleMobDropdown(event)">Services <span class="mob-caret">▼</span></a>
-      <div class="mob-submenu">
-        <a href="javascript:void(0)" onclick="showPage('services','internship')">Internship Programs</a>
-        <a href="javascript:void(0)" onclick="showPage('services','final-year-projects')">Final Year Projects</a>
-        <a href="javascript:void(0)" onclick="showPage('services','job-guidance')">Job Guidance &amp; Placement</a>
-        <a href="javascript:void(0)" onclick="showPage('services','job-opportunities')">Job Opportunities</a>
+        <a href="javascript:void(0)" onclick="showPage('portal')">Student Login</a>
+        <a href="javascript:void(0)" onclick="showPage('certificate-verification')">Certificate Verification</a>
+        <a href="javascript:void(0)" onclick="showPage('attendance')">Student Attendance</a>
       </div>
     </div>
     <a href="javascript:void(0)" onclick="showPage('contact')" data-page="contact">Contact</a>
     <div class="mob-dropdown">
       <a href="javascript:void(0)" class="mob-dropdown-toggle" onclick="toggleMobDropdown(event)">Resources <span class="mob-caret">▼</span></a>
       <div class="mob-submenu">
+        <a href="javascript:void(0)" onclick="showPage('courses')">All Courses</a>
+        <a href="javascript:void(0)" onclick="showPage('courses','java-development')">Java Development</a>
+        <a href="javascript:void(0)" onclick="showPage('courses','python-programming')">Python Programming</a>
+        <a href="javascript:void(0)" onclick="showPage('courses','software-testing')">Software Testing</a>
+        <a href="javascript:void(0)" onclick="showPage('courses','embedded-systems')">Embedded Systems</a>
+        <a href="javascript:void(0)" onclick="showPage('courses','matlab-simulink')">MATLAB &amp; Simulink</a>
         <a href="javascript:void(0)" onclick="showPage('blogs')" data-page="blogs">Blogs</a>
         <a href="javascript:void(0)" onclick="showPage('careers')" data-page="careers">Career</a>
-        <a href="javascript:void(0)" onclick="showPage('portal')" data-page="portal">Student Portal</a>
-        <a href="javascript:void(0)" onclick="showPage('certificate-verification')" data-page="certificate-verification">Certificate Verification</a>
         <a href="javascript:void(0)" onclick="showPage('business')" data-page="business">Business Solutions</a>
       </div>
     </div>
@@ -1468,6 +1436,37 @@
     </section>
   </div>
 
+  <!-- ==================== STUDENT ATTENDANCE PAGE SECTION ==================== -->
+  <div id="page-attendance" class="page-section">
+    <section>
+      <div class="container">
+        <div class="section-label">Student Portal</div>
+        <h2 class="section-title">Student Attendance</h2>
+        <p class="section-sub">Attendance entry for trainers and attendance tracking for students.</p>
+        <div class="attendance-demo-note"><strong>Frontend preview:</strong> Attendance entries shown here are temporary demonstration data. They are not saved to a database and will reset when the page is refreshed.</div>
+        <div class="attendance-role-switch" role="group" aria-label="Choose attendance view">
+          <button type="button" class="attendance-role-btn active" id="attendanceTrainerTab" onclick="setAttendanceRole('trainer')">Trainer / Admin</button>
+          <button type="button" class="attendance-role-btn" id="attendanceStudentTab" onclick="setAttendanceRole('student')">Student View</button>
+        </div>
+        <div id="attendanceTrainerPanel" class="attendance-panel">
+          <div class="attendance-panel-heading"><div><h3>Attendance Entry</h3><p>Select the batch and date, then mark each student's status.</p></div><span class="attendance-role-label">Trainer workspace</span></div>
+          <div class="attendance-controls">
+            <div class="form-group"><label for="attendanceBatch">Batch / Course</label><select id="attendanceBatch"><option>Elevate Internship - 2027</option><option>Embedded Systems</option><option>MATLAB &amp; Simulink</option><option>Java Full Stack</option></select></div>
+            <div class="form-group"><label for="attendanceDate">Attendance Date</label><input type="date" id="attendanceDate"></div>
+            <div class="form-group"><label for="attendanceSearch">Search Student</label><input type="search" id="attendanceSearch" placeholder="Search name or ID" oninput="filterAttendanceStudents()"></div>
+          </div>
+          <div class="attendance-table-wrap"><table class="attendance-table"><thead><tr><th>Student</th><th>Student ID</th><th>Attendance Status</th></tr></thead><tbody id="attendanceStudentRows"></tbody></table></div>
+          <div class="attendance-actions"><span id="attendanceSaveMessage" role="status">Changes are held in this browser preview only.</span><button type="button" class="form-submit" onclick="saveAttendanceDemo()">Submit Attendance</button></div>
+        </div>
+        <div id="attendanceStudentPanel" class="attendance-panel" hidden>
+          <div class="attendance-panel-heading"><div><h3>My Attendance</h3><p>Sample student attendance summary for preview.</p></div><span class="attendance-role-label">Student workspace</span></div>
+          <div class="attendance-summary-grid"><div class="attendance-summary-card"><span>Working Days</span><strong id="attendanceWorkingDays">20</strong></div><div class="attendance-summary-card"><span>Present</span><strong id="attendancePresentDays">16</strong></div><div class="attendance-summary-card"><span>Absent / Leave</span><strong id="attendanceAbsentDays">4</strong></div><div class="attendance-summary-card"><span>Attendance</span><strong id="attendancePercentage">80%</strong></div></div>
+          <div class="attendance-table-wrap"><table class="attendance-table"><thead><tr><th>Date</th><th>Batch</th><th>Status</th></tr></thead><tbody id="attendanceHistoryRows"><tr><td>25 Dec 2026</td><td>Elevate Internship - 2027</td><td><span class="attendance-status present">Present</span></td></tr><tr><td>24 Dec 2026</td><td>Elevate Internship - 2027</td><td><span class="attendance-status present">Present</span></td></tr><tr><td>23 Dec 2026</td><td>Elevate Internship - 2027</td><td><span class="attendance-status late">Late</span></td></tr><tr><td>22 Dec 2026</td><td>Elevate Internship - 2027</td><td><span class="attendance-status absent">Absent</span></td></tr></tbody></table></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
   <!-- ==================== CERTIFICATE VERIFICATION PAGE SECTION ==================== -->
   <div id="page-certificate-verification" class="page-section">
     <section>
@@ -1783,7 +1782,6 @@ const videosData = {
 };
 
 </script>
-
   <script src="main.js"></script>
 </body>
 </html>

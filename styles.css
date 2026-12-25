@@ -3174,139 +3174,52 @@ footer ul li a:hover {
   }
 }
 
-/* ===== FLOATING CHAT WIDGET (launcher + greeting card) ===== */
-.chat-widget {
+/* ===== FLOATING WHATSAPP BUTTON ===== */
+.whatsapp-float {
   position: fixed;
   right: 22px;
   bottom: 22px;
   z-index: 500;
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 14px;
-}
-
-.chat-launcher {
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  background: #25D366;
-  border: none;
-  display: flex;
   align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  box-shadow: 0 6px 20px rgba(10, 22, 40, 0.28);
+  gap: 8px;
+  background: #25D366;
+  color: #fff;
+  text-decoration: none;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 12px 20px 12px 14px;
+  border-radius: 50px;
+  box-shadow: 0 6px 20px rgba(10, 22, 40, 0.25);
   transition: var(--transition);
-  flex-shrink: 0;
 }
 
-.chat-launcher:hover {
+.whatsapp-float:hover {
   transform: translateY(-3px);
-  box-shadow: 0 10px 28px rgba(10, 22, 40, 0.34);
+  box-shadow: 0 10px 28px rgba(10, 22, 40, 0.32);
   background: #21bd5c;
 }
 
-.chat-launcher svg {
-  width: 26px;
-  height: 26px;
-}
-
-.chat-greeting-card {
-  position: relative;
-  width: 280px;
-  max-width: calc(100vw - 44px);
-  background: #fff;
-  border-radius: 16px;
-  box-shadow: 0 12px 36px rgba(10, 22, 40, 0.22);
-  padding: 16px 18px 16px 16px;
-  transition: opacity 0.25s ease, transform 0.25s ease;
-}
-
-.chat-greeting-card.is-hidden {
-  opacity: 0;
-  transform: translateY(12px) scale(0.96);
-  pointer-events: none;
-  position: absolute;
-}
-
-.chat-greeting-close {
-  position: absolute;
-  top: -8px;
-  right: -8px;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: #101828;
-  color: #fff;
-  border: 2px solid #fff;
-  font-size: 15px;
-  line-height: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  padding: 0;
-}
-
-.chat-greeting-body {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-  color: inherit;
-}
-
-.chat-avatar {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
+.whatsapp-float svg {
+  width: 22px;
+  height: 22px;
   flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  font-family: 'Inter', sans-serif;
-  font-weight: 700;
-  font-size: 18px;
-  background: linear-gradient(135deg, #1B2A4A 0%, #142140 45%, #D4A64A 100%);
 }
 
-.chat-greeting-text {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 0;
-}
-
-.chat-greeting-text strong {
-  font-family: 'Inter', sans-serif;
-  font-size: 14.5px;
-  font-weight: 700;
-  color: #101828;
+.whatsapp-float-text {
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.chat-greeting-name {
-  font-family: 'Inter', sans-serif;
-  font-size: 12.5px;
-  color: #8A93A6;
 }
 
 @media (max-width: 480px) {
-  .chat-widget {
+  .whatsapp-float {
     right: 14px;
     bottom: 14px;
+    padding: 12px;
+    border-radius: 50%;
   }
-  .chat-launcher {
-    width: 52px;
-    height: 52px;
-  }
-  .chat-greeting-card {
-    width: 250px;
-    padding: 14px 16px 14px 14px;
+  .whatsapp-float-text {
+    display: none;
   }
 }
 
@@ -3466,3 +3379,36 @@ footer ul li a:hover {
     align-items: center;
   }
 }
+
+
+/* ===== STUDENT ATTENDANCE PREVIEW ===== */
+.attendance-demo-note{max-width:100%;margin:0 auto 22px;padding:14px 18px;border:1px solid #F3D89B;background:#FFF9EA;border-radius:10px;color:#71521A;font-size:13px;}
+.attendance-role-switch{display:flex;gap:10px;justify-content:center;margin:0 auto 26px;}
+.attendance-role-btn{border:1px solid #DCE3EF;background:#fff;color:var(--navy);padding:11px 22px;border-radius:9px;font:700 13px 'Inter',sans-serif;cursor:pointer;transition:var(--transition);}
+.attendance-role-btn.active{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 6px 16px rgba(10,22,40,.15);}
+.attendance-panel{background:#fff;border:1px solid #E5EAF2;border-radius:16px;padding:26px;box-shadow:0 10px 35px rgba(10,22,40,.06);}
+.attendance-panel[hidden]{display:none!important;}
+.attendance-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;}
+.attendance-panel-heading h3{font:800 21px 'Syne',sans-serif;color:var(--navy);margin:0 0 5px;}
+.attendance-panel-heading p{font-size:13px;color:#687791;margin:0;}
+.attendance-role-label{font-size:11px;font-weight:700;color:var(--blue);background:#EEF3FA;border-radius:30px;padding:7px 12px;white-space:nowrap;}
+.attendance-controls{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:16px;margin-bottom:12px;}
+.attendance-controls .form-group{margin:0;}
+.attendance-controls input,.attendance-controls select,.attendance-table select{width:100%;min-height:42px;border:1px solid #DCE3EF;border-radius:8px;padding:9px 11px;background:#fff;color:var(--navy);font:500 13px 'Inter',sans-serif;}
+.attendance-table-wrap{width:100%;overflow-x:auto;border:1px solid #E8ECF4;border-radius:10px;}
+.attendance-table{width:100%;border-collapse:collapse;min-width:560px;text-align:left;}
+.attendance-table th{background:#F6F8FC;color:#52617A;font-size:11px;text-transform:uppercase;letter-spacing:.6px;padding:13px 16px;}
+.attendance-table td{padding:12px 16px;border-top:1px solid #EDF0F5;color:#3D4D6A;font-size:13px;}
+.attendance-table td strong{color:var(--navy);}
+.attendance-table select{max-width:180px;min-height:36px;}
+.attendance-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px;}
+.attendance-actions span{font-size:12px;color:#71809A;}
+.attendance-actions .form-submit{margin:0;white-space:nowrap;}
+.attendance-summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px;}
+.attendance-summary-card{background:#F7F9FC;border:1px solid #E9EDF4;border-radius:12px;padding:17px;display:flex;flex-direction:column;gap:7px;}
+.attendance-summary-card span{font-size:12px;color:#697891;}
+.attendance-summary-card strong{font:800 25px 'Syne',sans-serif;color:var(--navy);}
+.attendance-status{display:inline-block;border-radius:20px;padding:5px 10px;font-size:11px;font-weight:700;background:#EEF3FA;color:#344D73;}
+.attendance-status.present{background:#E8F7EF;color:#187447;}.attendance-status.absent{background:#FDECEC;color:#B33A3A;}.attendance-status.late{background:#FFF4DD;color:#986400;}.attendance-status.leave{background:#F0ECFA;color:#6847A3;}
+@media(max-width:760px){.attendance-controls{grid-template-columns:1fr 1fr;}.attendance-controls .form-group:last-child{grid-column:1/-1;}.attendance-summary-grid{grid-template-columns:repeat(2,1fr);}.attendance-panel{padding:18px;}}
+@media(max-width:520px){.attendance-role-switch{width:100%;}.attendance-role-btn{flex:1;padding:10px 8px;font-size:12px;}.attendance-panel-heading{align-items:flex-start;flex-direction:column;}.attendance-controls{grid-template-columns:1fr;}.attendance-controls .form-group:last-child{grid-column:auto;}.attendance-actions{align-items:stretch;flex-direction:column;}.attendance-actions .form-submit{width:100%;}.attendance-summary-card{padding:13px;}.attendance-summary-card strong{font-size:22px;}}

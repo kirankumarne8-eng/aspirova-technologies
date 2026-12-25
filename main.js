@@ -153,7 +153,7 @@ function showPage(pageId, subAnchor, pushHistory) {
 }
 
 function resolveRoute(hash) {
-  const pages = ['home', 'about', 'courses', 'services', 'business', 'blogs', 'portal', 'careers', 'certificate-verification', 'contact'];
+  const pages = ['home', 'about', 'courses', 'services', 'business', 'blogs', 'portal', 'careers', 'certificate-verification', 'attendance', 'contact'];
   hash = (hash || '').replace('#', '');
   if (!hash) return { page: 'home', subAnchor: null };
   for (const p of pages) {
@@ -180,6 +180,71 @@ window.addEventListener('popstate', (e) => {
   showPage(route.page, route.subAnchor, false);
   isHandlingPopState = false;
 });
+
+
+// ===== FRONTEND-ONLY ATTENDANCE PREVIEW =====
+// Demo records are held in memory only. Connect a backend before using for live records.
+const attendanceDemoStudents = [
+  { name: 'Aarav Kumar', id: 'ASP-STU-001', status: 'Present' },
+  { name: 'Ananya Rao', id: 'ASP-STU-002', status: 'Present' },
+  { name: 'Rohan Shetty', id: 'ASP-STU-003', status: 'Late' },
+  { name: 'Sneha Patel', id: 'ASP-STU-004', status: 'Absent' },
+  { name: 'Vikram Nair', id: 'ASP-STU-005', status: 'Leave' }
+];
+let attendanceRole = 'trainer';
+function renderAttendanceRows() {
+  const body = document.getElementById('attendanceStudentRows');
+  if (!body) return;
+  body.innerHTML = attendanceDemoStudents.map((student, index) => `
+    <tr data-attendance-search="${student.name.toLowerCase()} ${student.id.toLowerCase()}">
+      <td><strong>${student.name}</strong></td><td>${student.id}</td>
+      <td><select aria-label="Attendance status for ${student.name}" onchange="updateAttendanceStatus(${index}, this.value)">
+        ${['Present','Absent','Late','Leave'].map(status => `<option ${student.status === status ? 'selected' : ''}>${status}</option>`).join('')}
+      </select></td>
+    </tr>`).join('');
+}
+function updateAttendanceStatus(index, status) {
+  if (attendanceDemoStudents[index]) attendanceDemoStudents[index].status = status;
+}
+function filterAttendanceStudents() {
+  const query = (document.getElementById('attendanceSearch')?.value || '').trim().toLowerCase();
+  document.querySelectorAll('#attendanceStudentRows tr').forEach(row => {
+    row.hidden = !row.dataset.attendanceSearch.includes(query);
+  });
+}
+function setAttendanceRole(role) {
+  attendanceRole = role;
+  const trainer = document.getElementById('attendanceTrainerPanel');
+  const student = document.getElementById('attendanceStudentPanel');
+  const trainerTab = document.getElementById('attendanceTrainerTab');
+  const studentTab = document.getElementById('attendanceStudentTab');
+  if (!trainer || !student) return;
+  trainer.hidden = role !== 'trainer';
+  student.hidden = role !== 'student';
+  trainerTab.classList.toggle('active', role === 'trainer');
+  studentTab.classList.toggle('active', role === 'student');
+  if (role === 'student') updateAttendanceSummary();
+}
+function updateAttendanceSummary() {
+  const total = attendanceDemoStudents.length;
+  const present = attendanceDemoStudents.filter(s => s.status === 'Present' || s.status === 'Late').length;
+  const absent = total - present;
+  const set = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
+  set('attendanceWorkingDays', total); set('attendancePresentDays', present);
+  set('attendanceAbsentDays', absent); set('attendancePercentage', `${Math.round(present / total * 100)}%`);
+  const history = document.getElementById('attendanceHistoryRows');
+  if (history) history.innerHTML = attendanceDemoStudents.map((s, i) => `<tr><td>${25-i} Dec 2026</td><td>Elevate Internship - 2027</td><td><span class="attendance-status ${s.status.toLowerCase()}">${s.status}</span></td></tr>`).join('');
+}
+function saveAttendanceDemo() {
+  const message = document.getElementById('attendanceSaveMessage');
+  if (message) message.textContent = 'Preview updated successfully. These entries are temporary and are not stored permanently.';
+}
+function initAttendanceDemo() {
+  const date = document.getElementById('attendanceDate');
+  if (date && !date.value) date.value = new Date().toISOString().slice(0, 10);
+  renderAttendanceRows();
+  setAttendanceRole('trainer');
+}
 
 // ===== STUDENT PORTAL LOGIN =====
 // NOTE ON SECURITY: this is a simple CLIENT-SIDE gate, not real server-side
@@ -750,31 +815,6 @@ function initCertVerifyForm() {
 }
 
 // Initialize on DOM Load
-// ===== FLOATING CHAT WIDGET (WhatsApp greeting card) =====
-function initChatWidget() {
-  const card = document.getElementById('chatGreetingCard');
-  const closeBtn = document.getElementById('chatGreetingClose');
-  const launcherBtn = document.getElementById('chatLauncherBtn');
-  if (!card || !closeBtn || !launcherBtn) return;
-
-  // Show the greeting card by default unless the visitor already closed it
-  // earlier in this browser session.
-  if (sessionStorage.getItem('mkChatGreetingClosed') === 'true') {
-    card.classList.add('is-hidden');
-  }
-
-  closeBtn.addEventListener('click', (e) => {
-    e.preventDefault();
-    card.classList.add('is-hidden');
-    sessionStorage.setItem('mkChatGreetingClosed', 'true');
-  });
-
-  launcherBtn.addEventListener('click', () => {
-    const isHidden = card.classList.toggle('is-hidden');
-    sessionStorage.setItem('mkChatGreetingClosed', isHidden ? 'true' : 'false');
-  });
-}
-
 window.addEventListener('DOMContentLoaded', () => {
   initRoute();
   initScrollReveal();
@@ -782,7 +822,7 @@ window.addEventListener('DOMContentLoaded', () => {
   checkPortalSession();
   initPortalLoginForm();
   initCertVerifyForm();
-  initChatWidget();
+  initAttendanceDemo();
   
   // Bind real HTML form listener
   const contactForm = document.getElementById('contactForm');
